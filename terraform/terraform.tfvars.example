@@ -1,0 +1,6 @@
+aws_region    = "us-east-1"
+environment   = "prod"
+project_name  = "isaiah-portfolio"
+github_org    = "sensi012"
+github_repo   = "my-portfolio"
+github_branch = "main"
