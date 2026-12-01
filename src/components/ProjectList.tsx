@@ -95,6 +95,17 @@ export function ProjectList() {
                     <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                   </a>
                 ) : null}
+                {project.releaseUrl ? (
+                  <a
+                    href={project.releaseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[var(--accent)] hover:underline"
+                  >
+                    <span>{project.releaseLabel ?? "Release"}</span>
+                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
             </div>
 

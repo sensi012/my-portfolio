@@ -102,6 +102,17 @@ export default async function ProjectPage({
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             ) : null}
+            {project.releaseUrl ? (
+              <a
+                href={project.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono rounded border border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-soft)] hover:opacity-90 transition-opacity"
+              >
+                <span>{project.releaseLabel ?? "Release"}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
           </div>
         </div>
 

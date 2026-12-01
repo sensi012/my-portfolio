@@ -4,6 +4,7 @@ export type ProjectCategory =
   | "Security & Observability";
 
 export type DiagramId =
+  | "skipper"
   | "shopnaija"
   | "school-result-portal"
   | "whistech-platform"
@@ -34,6 +35,8 @@ export interface Project {
   repoUrl: string;
   liveUrl?: string;
   videoUrl?: string;
+  releaseUrl?: string;
+  releaseLabel?: string;
   decisions: ArchitectureDecision[];
   securityHighlights: string[];
   lessonsLearned: string[];
@@ -42,6 +45,82 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     index: "01",
+    slug: "skipper",
+    title: "Skipper",
+    subtitle:
+      "Single-Binary Go CLI for Container Build, Kubernetes Deploy & Diagnostics",
+    category: "Containers & CI/CD",
+    summary:
+      "Single-binary Go CLI (28 commands across 23 packages) that unifies zero-boilerplate container builds, local Docker/Compose execution, hardened Kubernetes deployments, supply-chain security, deterministic crash diagnostics, and a 10-tool MCP server.",
+    scenario:
+      "Application teams juggle fragmented tooling across Dockerfiles, Docker Compose, kubectl manifests, vulnerability scanners, GitOps overlays, and crash debugging. Skipper replaces that boilerplate with <30 lines of declarative skipper.yaml—or drops straight into an existing docker-compose.yml—while compiling down to standard OCI images and Kubernetes manifests with zero runtime lock-in.",
+    metrics: [
+      { label: "CLI Surface", value: "28 Commands / 23 Pkgs" },
+      { label: "Runtimes", value: "Docker · Compose · K8s" },
+      { label: "Automation", value: "10-Tool MCP + JSON CLI" },
+      { label: "Distribution", value: "Linux · macOS · Windows" },
+    ],
+    stack: [
+      "Go 1.25",
+      "Cobra",
+      "Docker",
+      "Docker Compose",
+      "Kubernetes / kind",
+      "ArgoCD / Flux",
+      "Trivy",
+      "CycloneDX / SPDX SBOM",
+      "Cosign",
+      "OpenTelemetry",
+      "MCP",
+      "GitHub Actions",
+    ],
+    repoUrl: "https://github.com/sensi012/skipper",
+    releaseUrl: "https://github.com/sensi012/skipper/releases/tag/v0.1.1",
+    releaseLabel: "v0.1.1 Release",
+    decisions: [
+      {
+        decision: "Zero-lock-in manifest synthesis",
+        choice:
+          "Standard K8s YAML (Deployments, Services, NetworkPolicies, PDBs) + ArgoCD/Flux export",
+        rationale:
+          "Compiles <30 lines of skipper.yaml or existing docker-compose.yml into standard OCI images and manifests executable by vanilla kubectl, Helm, ArgoCD, or Flux with no custom cluster daemon.",
+      },
+      {
+        decision: "Smart zero-Dockerfile builds",
+        choice:
+          "Auto-detected Go, Node.js (SPA + distroless), Python, plus Rust/Java fallback",
+        rationale:
+          "Synthesizes hardened 2-stage Alpine->Nginx images for SPAs and distroless non-root images for Go/Node/Python backends, removing repetitive Dockerfile boilerplate.",
+      },
+      {
+        decision: "Deterministic diagnostics before AI",
+        choice:
+          "8-rule crash matrix + append-only operational ledger + 10-tool stdio MCP server",
+        rationale:
+          "Evaluates hard signals (OOMKilled, CrashLoopBackOff, ImagePullBackOff, ReadinessProbe, PendingPod, NetworkPolicy, Ingress, DNS) correlated with ~/.skipper/opmem before invoking AI agents, emitting structured remediationCmd JSON.",
+      },
+      {
+        decision: "Verifiable cross-platform distribution",
+        choice:
+          "GitHub Releases + SHA-256 checksums + Homebrew, Scoop & Winget",
+        rationale:
+          "Ships Linux, macOS, and Windows single binaries verified via SHA-256 in install.sh/install.ps1, with automated CI (gofmt, go vet, go test -race, golangci-lint, govulncheck).",
+      },
+    ],
+    securityHighlights: [
+      "Built-in Trivy/Docker Scout vulnerability scanning, CycloneDX 1.5 & SPDX 2.3 SBOM generation, and keyless/keyed Cosign image signing (skipper scan, sbom, sign).",
+      "Synthesized Kubernetes workloads default to non-root distroless images, NetworkPolicies, PodDisruptionBudgets, and external-secrets.io/v1beta1 sync (Vault, AWS Secrets Manager, GCP Secret Manager).",
+      "Global --dry-run previews across mutating commands and strict --format json stdout hygiene (routing banners to stderr) for safe automation and CI integration.",
+      "Validated by automated Linux CI across 23/23 packages with -race plus a 13-repo real-world Docker/Compose harness and live kind Kubernetes canary/rollback checks.",
+    ],
+    lessonsLearned: [
+      "Dogfooding Skipper against WhisTech-platform surfaced 7 real CLI, Compose override, and diagnostics bugs that unit tests missed, leading to automatic docker-compose.override.yml merging and cleaner failure ergonomics.",
+      "Supporting one-shot Compose migration containers (allowExited(0)) and adding /tmp emptyDir mounts with tcpSocket probes in synthesized Kubernetes pods proved essential for multi-tier stacks under read-only root filesystems.",
+      "Decoupling deterministic crash classification from LLM reasoning—backed by an append-only JSONL operational ledger and 256 KiB output-bounded MCP server—keeps incident triage fast, predictable, and auditable.",
+    ],
+  },
+  {
+    index: "02",
     slug: "shopnaija",
     title: "ShopNaija",
     subtitle: "Multi-Tier AWS E-Commerce Infrastructure & SSM Deployment",
@@ -112,7 +191,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    index: "02",
+    index: "03",
     slug: "school-result-portal",
     title: "School Result Portal",
     subtitle: "Serverless ECS Fargate & Multi-AZ RDS Architecture",
@@ -179,7 +258,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    index: "03",
+    index: "04",
     slug: "whistech-platform",
     title: "WhisTech Platform",
     subtitle: "Hardened 3-Tier Container Stack with Trivy & ECR Gates",
@@ -245,7 +324,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    index: "04",
+    index: "05",
     slug: "lumina",
     title: "Lumina Static Site CI/CD",
     subtitle: "Zero-Downtime S3 + CloudFront OAC Pipeline via GitHub OIDC",
@@ -309,7 +388,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    index: "05",
+    index: "06",
     slug: "jtech-server-monitoring",
     title: "Jtech Server Monitoring",
     subtitle: "EC2 Hardening, Zero-SSH SSM & CloudWatch Observability",

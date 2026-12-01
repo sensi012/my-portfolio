@@ -158,6 +158,99 @@ function Defs() {
 }
 
 export function ArchitectureDiagram({ diagramId }: { diagramId: DiagramId }) {
+  if (diagramId === "skipper") {
+    return (
+      <svg
+        viewBox="0 0 760 320"
+        role="img"
+        aria-label="Skipper CLI intent-to-runtime architecture diagram"
+        className="w-full h-auto"
+      >
+        <Defs />
+        <Box
+          x={16}
+          y={132}
+          w={116}
+          h={56}
+          title="Intent Input"
+          subtitle="skipper.yaml / compose"
+        />
+        <Arrow x1={132} y1={160} x2={158} y2={160} />
+        <Box
+          x={158}
+          y={126}
+          w={124}
+          h={68}
+          title="Skipper CLI"
+          subtitle="28 Cmds · JSON · Dry-Run"
+          accent
+        />
+
+        <Zone x={304} y={18} w={206} h={284} label="CORE ENGINE (23 PKGS)" />
+        <Box
+          x={318}
+          y={46}
+          w={178}
+          h={64}
+          title="Smart Builder"
+          subtitle="Go / Node / Py Distroless"
+        />
+        <Box
+          x={318}
+          y={128}
+          w={178}
+          h={64}
+          title="K8s & GitOps Synth"
+          subtitle="YAML · ArgoCD · Flux"
+          accent
+        />
+        <Box
+          x={318}
+          y={210}
+          w={178}
+          h={68}
+          title="Diagnostics & OpMem"
+          subtitle="8 Rules · Ledger · 10 MCP"
+        />
+
+        <Arrow x1={282} y1={145} x2={318} y2={78} />
+        <Arrow x1={282} y1={160} x2={318} y2={160} />
+        <Arrow x1={282} y1={175} x2={318} y2={244} />
+
+        <Zone x={532} y={18} w={212} h={284} label="TARGETS & SUPPLY CHAIN" />
+        <Box
+          x={546}
+          y={46}
+          w={184}
+          h={64}
+          title="Docker / Compose"
+          subtitle="Local Multi-Service Stack"
+        />
+        <Box
+          x={546}
+          y={128}
+          w={184}
+          h={64}
+          title="Kubernetes / kind"
+          subtitle="Canary · Drift · Rollback"
+          accent
+        />
+        <Box
+          x={546}
+          y={210}
+          w={184}
+          h={68}
+          title="Security & Secrets"
+          subtitle="Trivy · SBOM · Cosign · ESO"
+        />
+
+        <Arrow x1={496} y1={78} x2={546} y2={78} label="OCI" />
+        <Arrow x1={496} y1={160} x2={546} y2={160} label="Apply" />
+        <Arrow x1={496} y1={244} x2={546} y2={244} label="Gate" />
+      </svg>
+    );
+  }
+
   if (diagramId === "shopnaija") {
     return (
       <svg
